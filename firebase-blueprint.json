@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "LostFoundItem": {
+      "title": "LostFoundItem",
+      "description": "Public campus lost or found item record without PII.",
+      "type": "object",
+      "properties": {
+        "folioCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Human-readable folio identifier (e.g., OBJ-2026-104)"
+        },
+        "reportType": {
+          "type": "string",
+          "enum": ["perdido", "encontrado"],
+          "description": "Whether the item was lost or found on campus"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["activo", "en_revision", "entregado"],
+          "description": "Current resolution lifecycle state"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Concise item title"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["electronica", "documentos", "mochilas", "libros", "accesorios", "otros"],
+          "description": "Item category classification"
+        },
+        "building": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "University building or zone"
+        },
+        "locationDetail": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Specific floor, classroom, or area"
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date lost or found in YYYY-MM-DD format"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600,
+          "description": "Public physical description excluding sensitive proof details"
+        },
+        "custodyPoint": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Campus office holding the item if found"
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["none", "laptop", "headphones", "keys", "campus"],
+          "description": "Visual illustration slot key"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Marks record visible in the campus registry"
+        },
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the reporting user"
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the reporting campus member"
+        },
+        "claimCount": {
+          "type": "integer",
+          "description": "Number of verification claims or sightings submitted"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "folioCode",
+        "reportType",
+        "status",
+        "title",
+        "category",
+        "building",
+        "locationDetail",
+        "eventDate",
+        "description",
+        "custodyPoint",
+        "imageKey",
+        "isPublic",
+        "reporterUid",
+        "reporterName",
+        "claimCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItemClaim": {
+      "title": "ItemClaim",
+      "description": "Ownership verification claim or sighting tip with isolated contact PII.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "itemReporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimType": {
+          "type": "string",
+          "enum": ["reclamo_propiedad", "aviso_hallazgo"]
+        },
+        "claimantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "contactInfo": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "proofDetails": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pendiente", "aprobada", "rechazada"]
+        },
+        "resolutionNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "itemId",
+        "itemTitle",
+        "itemReporterUid",
+        "claimType",
+        "claimantUid",
+        "claimantName",
+        "contactInfo",
+        "proofDetails",
+        "status",
+        "resolutionNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private campus user profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "faculty": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["estudiante", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "faculty", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/LostFoundItem" },
+      "description": "Campus lost and found public item records (no PII)."
+    },
+    "/items/{itemId}/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ItemClaim" },
+      "description": "Ownership claims and sighting notifications for an item (contains private contactInfo)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolated to owner or admin."
+    }
+  }
+}

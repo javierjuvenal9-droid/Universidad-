@@ -1,0 +1,6 @@
+{
+  "name": "Archivo Campus — Objetos Perdidos y Encontrados",
+  "description": "Registro universitario de objetos perdidos, hallazgos en campus y gestión de devoluciones con puntos de custodia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
